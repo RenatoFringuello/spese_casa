@@ -1,0 +1,57 @@
+/*@import 'tailwindcss';*/
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+
+main{
+    max-width: 650px !important;
+    max-height:100dvh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+
+    header{
+        padding-top: 2rem;
+        a{
+            width: 42px !important;
+            aspect-ratio: 1/1;
+        }
+    } 
+    footer{
+        padding: .5rem 0;
+        font-size: .8rem;
+        color: #0007;
+    }
+
+    .content-wrapper{
+        flex: 1;
+        overflow-y: auto;
+        border-radius: var(--bs-border-radius);
+        border:var(--bs-border-width) solid var(--bs-border-color);
+
+        .list-group-item{
+            border-left: 0;
+            border-right: 0;
+            
+            &:first-child{
+                border-top: 0;
+            }
+            &:last-child{
+                border-bottom: 0;
+            }
+        }
+
+        form{
+            padding:clamp(1rem, 4%, 2rem);
+        }
+    }
+}
